@@ -1,207 +1,107 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>README — Robotic Fleet Scheduling with CSP</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #0f172a;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --accent: #22d3ee;
-      --accent-2: #38bdf8;
-      --border: rgba(148, 163, 184, 0.2);
-      --ok: #34d399;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.12), transparent 40%), var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-    }
-    .container {
-      max-width: 980px;
-      margin: 32px auto;
-      padding: 0 20px 48px;
-    }
-    .hero {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .hero-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-body {
-      padding: 28px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.9rem;
-      color: #f8fafc;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin: 24px 0;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .stat .label { color: var(--muted); font-size: 0.85rem; }
-    .stat .value { color: var(--accent); font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-top: 20px;
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.3rem;
-      color: var(--accent-2);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
-    ol.steps {
-      padding-left: 20px;
-      margin: 0;
-    }
-    ol.steps li {
-      margin-bottom: 12px;
-    }
-    code, pre {
-      font-family: Consolas, "Courier New", monospace;
-      direction: ltr;
-      text-align: left;
-    }
-    pre {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      overflow-x: auto;
-      color: #e2e8f0;
-      margin: 12px 0;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-    }
-    th {
-      background: rgba(34, 211, 238, 0.08);
-      color: var(--accent);
-    }
-    .ok { color: var(--ok); font-weight: 700; }
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 28px;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="hero">
-      <img class="hero-img" src="agv_csp_banner.png" alt="Schematic diagram of warehouse AGV scheduling and CSP constraint graph" />
-      <div class="hero-body">
-        <span class="badge">Shahid Beheshti University &bull; Fall 2026</span>
-        <h1>Robotic Fleet Scheduling with CSP</h1>
-        <p class="subtitle">Computer Assignment 2 &mdash; Artificial Intelligence and Expert Systems (Dr. Abdous)</p>
-      </div>
-    </div>
+<div align="center">
 
-    <div class="grid">
-      <div class="stat">
-        <div class="label">Sample Status</div>
-        <div class="value ok">solved</div>
-      </div>
-      <div class="stat">
-        <div class="label">Algorithm</div>
-        <div class="value">Backtracking + FC</div>
-      </div>
-      <div class="stat">
-        <div class="label">Variable Heuristic</div>
-        <div class="value">MRV + Degree</div>
-      </div>
-      <div class="stat">
-        <div class="label">Value Heuristic</div>
-        <div class="value">LCV</div>
-      </div>
-    </div>
+# 🤖 Robotic Fleet Scheduling — CSP Solver
 
-    <section>
-      <h2>Step-by-Step Execution &amp; Submission</h2>
-      <ol class="steps">
-        <li><strong>Save <code>solver.py</code>:</strong> Place the completed solver in <code>D:\Sbu\SBU\ai\AI_CHW2_Init\solver.py</code> without modifying function signatures.</li>
-        <li><strong>Run the sample:</strong> Execute <code>python main.py sample.json</code> and verify <code>"status": "solved"</code>.</li>
-        <li><strong>Inspect the Gantt chart:</strong> Run <code>python main.py sample.json --plot</code> and confirm no robot or station overlaps within the same time slot.</li>
-        <li><strong>Run automated generator tests:</strong> Validate <code>solvable</code>, <code>unsolvable</code>, and empty-domain edge cases after node consistency.</li>
-        <li><strong>Package for submission:</strong> Upload the requested files (typically <code>solver.py</code>, plus <code>README.html</code> and <code>agv_csp_banner.png</code> if documentation is requested).</li>
-      </ol>
-      <pre>cd D:\Sbu\SBU\ai\AI_CHW2_Init
+**Artificial Intelligence & Expert Systems (Fall 2026) • Shahid Beheshti University**
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Paradigm-CSP%20Scheduling-22D3EE?style=for-the-badge" alt="CSP Scheduling" />
+  <img src="https://img.shields.io/badge/Search-Backtracking%20%2B%20FC-8A2BE2?style=for-the-badge" alt="Backtracking + FC" />
+  <img src="https://img.shields.io/badge/Heuristics-MRV%20%7C%20Degree%20%7C%20LCV-orange?style=for-the-badge" alt="Heuristics" />
+  <img src="https://img.shields.io/badge/Sample-Solved-2EA44F?style=for-the-badge" alt="Sample Solved" />
+</p>
+
+<p>
+  <a href="#-overview">Overview</a> •
+  <a href="#-csp-formulation">CSP Formulation</a> •
+  <a href="#-implemented-modules">Architecture</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-verification--edge-cases">Verification</a>
+</p>
+
+<br/>
+
+<img src="agv_csp_banner.png" alt="Schematic diagram of warehouse AGV scheduling and CSP constraint graph" width="100%" />
+
+</div>
+
+---
+
+## 📌 Overview
+
+A reproducible, contract-safe Python implementation of a **Constraint Satisfaction Problem (CSP)** solver for autonomous warehouse **AGV task assignment and scheduling** (Computer Assignment 2, Dr. Abdous). Given robots, tasks, workstations, and discrete positive time slots, the solver finds a complete, conflict-free assignment `(Robot_ID, Time_Slot)` for every task—or explicitly reports `no_solution` (`None`) when no feasible schedule exists.
+
+### Core Capabilities
+
+| Component | Technique / Rule | Guarantees |
+| :--- | :--- | :--- |
+| **Input Validation** | `validate_data` schema & type checks | Rejects malformed IDs, duplicates, negatives, non-int slots |
+| **Unary Pruning** | Node Consistency (`task.energy <= robot.battery`) | Prunes infeasible `(robot, slot)` pairs before search |
+| **Constraint Graph** | Undirected effective conflict graph | Static edges between tasks sharing feasible conflicts |
+| **Search Engine** | Backtracking + Forward Checking | Independent per-branch domain copies; clean rollback |
+| **Variable Ordering** | `MRV` → `Degree` → original task order | Deterministic fail-first selection |
+| **Value Ordering** | `LCV` (preserving domain order on ties) | Minimizes neighbor domain elimination |
+
+---
+
+## 🧩 CSP Formulation
+
+- **Variables ($X$):** Each task `id` in `data["tasks"]`.
+- **Domains ($D$):** Ordered Cartesian product of `allowed_robots` (filtered by energy) and `allowed_slots`, preserving input order.
+- **Unary Constraint:** `task.energy <= robot.battery` (enforced in `build_csp`).
+- **Binary Constraints:** Two tasks conflict if assigned the same `Time_Slot` **and** share either the same `Robot_ID` or the same `station`.
+- **Output Contract:** `dict[task_id, tuple[robot_id, time_slot]]` when solved, or `None` (`"status": "no_solution"`) when unsatisfiable.
+
+---
+
+## 🗂️ Implemented Modules
+
+```text
+.
+├── main.py              # CLI runner, JSON output & --plot hook (unchanged)
+├── csp_base.py          # CSP dataclass, validate_data, conflicts, validate_assignment (unchanged)
+├── solver.py            # TODO 1–6 implementation (CSP builder, heuristics, FC, backtracking)
+├── generator.py         # Synthetic solvable / unsolvable / random warehouse generator
+├── visualizer.py        # Matplotlib Gantt chart for robot & station schedules
+├── sample.json          # Reference warehouse instance
+└── agv_csp_banner.png   # Repository header artwork
+```
+
+<details>
+<summary><b>Function-Level Responsibilities in <code>solver.py</code> (Click to expand)</b></summary>
+<br/>
+
+| Function | Role |
+| :--- | :--- |
+| `build_csp(data)` | Validates input, builds initial domains, enforces node consistency, constructs static undirected conflict graph |
+| `select_unassigned_variable(csp, assignment, domains)` | Selects next variable via MRV, breaks ties by unassigned neighbor degree, then original task order |
+| `order_domain_values(csp, var, assignment, domains)` | Ranks values by eliminated unassigned-neighbor options (LCV), keeping existing order on ties |
+| `is_consistent(csp, var, value, assignment)` | Checks binary conflicts against already assigned neighbors |
+| `forward_checking(csp, var, value, assignment, domains)` | Returns a new domain map with conflicting neighbor values removed, or `None` on wipeout |
+| `solve_csp(csp)` | Runs backtracking search and returns the first complete valid assignment or `None` |
+
+</details>
+
+---
+
+## ⚡ Quick Start
+
+### 1. Run on the Sample Instance
+```powershell
 python main.py sample.json
-python main.py sample.json --plot</pre>
-    </section>
+python main.py sample.json --plot
+```
 
-    <section>
-      <h2>Implemented Functions in <code>solver.py</code></h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Function</th>
-            <th>Role in CSP Solver</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><code>build_csp</code></td><td>Input validation, domain creation, node consistency, and effective constraint graph</td></tr>
-          <tr><td><code>select_unassigned_variable</code></td><td>MRV selection with Degree heuristic and original task order tie-breakers</td></tr>
-          <tr><td><code>order_domain_values</code></td><td>LCV ordering preserving existing domain order on ties</td></tr>
-          <tr><td><code>is_consistent</code></td><td>Binary conflict check against already assigned neighbors</td></tr>
-          <tr><td><code>forward_checking</code></td><td>Prunes conflicting neighbor values with independent domain copies</td></tr>
-          <tr><td><code>solve_csp</code></td><td>Backtracking search returning a complete assignment dict or <code>None</code></td></tr>
-        </tbody>
-      </table>
-    </section>
+### 2. Run Generator & Edge-Case Checks
+```powershell
+python -c "from generator import generate_warehouse_data; from solver import build_csp, solve_csp; from csp_base import validate_assignment; [print(m, s, validate_assignment(d, sol) if m!='unsolvable' else sol is None) for m in ('solvable','unsolvable') for s in range(5) for d in [generate_warehouse_data(num_robots=4,num_tasks=6,num_time_slots=4,num_stations=3,seed=s,mode=m)] for sol in [solve_csp(build_csp(d))]]"
+```
 
-    <div class="footer">Prepared for AI Computer Assignment 2 &mdash; Shahid Beheshti University</div>
-  </div>
-</body>
-</html>
+---
+
+## ✅ Verification & Edge Cases
+
+- **Sample schedule (`sample.json`):** Verified `status: "solved"` with zero robot or station overlaps across time slots in both JSON output and the Gantt chart.
+- **Randomized generator suite:** Passed `solvable` and `unsolvable` seeds with `validate_assignment` / `sol is None` checks.
+- **Empty / wiped domains:** Empty `allowed_robots` or `allowed_slots`, or energy pruning leaving any task domain empty, immediately returns `None` (`no_solution`) without hardcoding task IDs.
