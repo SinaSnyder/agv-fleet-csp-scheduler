@@ -21,9 +21,8 @@ ENV/
 Thumbs.db
 
 # Generated snapshots / test artifacts / archives (optional - keep maps/ clean)
-*.png
 *.zip
-!maps/*.png
+
 
 *.pdf
 *.docx
